@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "game-pulse-sentinel"
+version = "0.1.0"
+description = "Monitor competitor launches and breakout casual games, then generate daily intelligence reports."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "cutelionkkk"}]
+license = {text = "MIT"}
+dependencies = [
+  "httpx>=0.27.0",
+  "pydantic>=2.8.0",
+  "pyyaml>=6.0.2",
+  "tenacity>=9.0.0",
+  "python-dateutil>=2.9.0",
+  "rich>=13.9.0"
+]
+
+[project.optional-dependencies]
+llm = ["openai>=1.51.0"]
+
+[project.scripts]
+gps = "game_pulse_sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,19 @@
+project_name: Game Pulse Sentinel
+analysis:
+  provider: openai
+  model: gpt-4.1-mini
+  api_key_env: OPENAI_API_KEY
+  base_url: https://api.openai.com/v1
+report:
+  output_dir: reports
+monitoring:
+  competitor_launch_window_days: 3
+  breakout_rules:
+    seven_day:
+      from_downloads: 5000
+      to_downloads: 10000
+    thirty_day:
+      from_downloads: 5000
+      to_downloads: 30000
+sources:
+  use_sample_data: true
